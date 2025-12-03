@@ -2,18 +2,99 @@
 require 'includes/config.php';
 require 'includes/auth.php';
 
-$currentUser = getUser(); // Auth.php içindeki fonksiyonun var olduğunu varsayıyoruz
+$currentUser = getUser(); 
 $is_logged_in = (bool)$currentUser;
 
 $post_id=$_GET['id'];
-$stmt= $db->prepare('SELECT posts.* , users.fullname FROM posts INNER JOIN users ON posts.user_id = users.id AND posts.id=? ');
+$stmt= $db->prepare('SELECT posts.*, users.fullname FROM posts INNER JOIN users ON posts.user_id = users.id WHERE posts.id = ? ');  // BURADA BİLEREK ZAFİYET BIRAKILMIŞTIR BU KISIMDA KULLANICI PRİVATE OLAN VE SAHİBİ KENDİ OLMADIĞI POSTA ERİŞEBİLMEKTEDİR bu sorunu isterseniz sql sorugsunda veya daha sonra kendi kontrolleriniz ile çözebilrisiniz sql sorgusunun sonuna AND users.id = ? ve execute([$current_user['id']]) Yazabilirsiniz.
 $stmt->execute([$post_id]);
 $post=$stmt->fetch();
 
-// Eğer post bulunamazsa veya id yoksa hata vermesin diye basit bir kontrol (Opsiyonel güvenlik)
+
 if (!$post) {
-    die("ERROR: LOG_FILE_NOT_FOUND (ID: " . htmlspecialchars($post_id) . ")");
+    ?>
+    <!DOCTYPE html>
+    <html lang="tr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Vulnweb :: ERROR_LOG</title>
+
+        <style>
+            body {
+                margin: 0;
+                background-color: #0b0f14;
+                font-family: 'Fira Code', monospace;
+                color: #e6eaef;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+            }
+
+            .error-box {
+                background-color: #11161f;
+                border: 1px solid #ff4d5c;
+                box-shadow: 0 0 25px rgba(255, 77, 92, 0.25);
+                padding: 40px;
+                border-radius: 10px;
+                max-width: 600px;
+                text-align: center;
+            }
+
+            .error-title {
+                font-size: 22px;
+                font-weight: bold;
+                color: #ff4d5c;
+                margin-bottom: 25px;
+                text-shadow: 0 0 15px rgba(255, 77, 92, 0.5);
+            }
+
+            .error-details {
+                color: #8c97a4;
+                margin-bottom: 30px;
+                font-size: 14px;
+            }
+
+            .back-btn {
+                display: inline-block;
+                padding: 12px 28px;
+                color: #ff4d5c;
+                border: 1px solid #ff4d5c;
+                border-radius: 6px;
+                text-decoration: none;
+                transition: 0.25s;
+                font-size: 14px;
+                font-weight: bold;
+            }
+
+            .back-btn:hover {
+                background: #ff4d5c;
+                color: #0b0f14;
+                box-shadow: 0 0 20px rgba(255, 77, 92, 0.55);
+                transform: translateY(-2px);
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="error-box">
+            <div class="error-title">[SYSTEM_ERROR]: LOG_FILE_NOT_FOUND</div>
+
+            <div class="error-details">
+                The requested log file does not exist or cannot be accessed.<br>
+                <br>
+                <strong>Log ID:</strong> <?= htmlspecialchars($post_id) ?>
+            </div>
+
+            <a href="index.php" class="back-btn"><< RETURN_TO_ROOT</a>
+        </div>
+    </body>
+    </html>
+    <?php
+    exit;
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -21,16 +102,14 @@ if (!$post) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vulnweb :: View Log</title>
+    <title>Vulnweb || View Log</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
-    /* =========================================================
-       PREMIUM CYBER DARK THEME (INDEX İLE AYNI)
-       ========================================================= */
+
 
     :root {
         --bg-dark: #0b0f14;

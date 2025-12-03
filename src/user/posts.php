@@ -267,7 +267,12 @@ nav a:hover { color: var(--neon-blue); text-shadow: 0 0 8px rgba(85,200,255,0.4)
                 </div>
 
                 <div class="preview">
+                    <?php if(strlen($post['content']) > 200): ?> 
                     <?= htmlspecialchars(substr($post['content'], 0, 180)) ?>...
+                    <?php else:?>
+                        <?= htmlspecialchars(substr($post['content'], 0, 180)) ?>
+                    <?php endif;?>
+
                 </div>
 
                 <div class="actions">

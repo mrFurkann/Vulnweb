@@ -50,7 +50,7 @@ function showPost($post) {
                 <?php if($post['status'] == 'public'): ?>
                     <span class="badge public">STATUS: PUBLIC</span>
                 <?php else: ?>
-                    <span class="badge private">STATUS: ENCRYPTED</span>
+                    <span class="badge private">STATUS: PRIVATE</span>
                 <?php endif; ?>
             </div> 
             
