@@ -23,7 +23,7 @@ Projenin kaynak kodunu GitHub’dan klonlayın ve klasöre girin:
 
 ```bash
 git clone https://github.com/mrFurkann/VulnWeb.git
-cd bilet-satin-alma
+cd Vulnweb-main
 ```
 
 Docker Compose ile başlatın:
