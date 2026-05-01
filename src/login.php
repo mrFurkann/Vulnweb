@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kayıt Ol</title>
-
+    <script src="vulnWeb.js"></script>
     <style>
     /* Genel sayfa stili */
     body {
@@ -159,6 +159,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         color: #A5D6A7; /* açık mavi */
         font-size: 14px;
     }
+
+
 
     /* Input stili */
     input[type="email"],
